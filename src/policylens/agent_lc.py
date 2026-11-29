@@ -8,6 +8,8 @@ from langchain.chat_models import init_chat_model
 from langchain.messages import ToolMessage
 from langchain.tools import tool
 from langchain.tools.tool_node import ToolCallRequest
+from langfuse import get_client
+from langfuse.langchain import CallbackHandler
 
 from policylens.agent_loop import calculator, search_policy
 from policylens.llm import MODEL
@@ -27,6 +29,19 @@ def handle_tool_errors(
             content=f"Tool error: {type(exc).__name__}:{exc}",
             tool_call_id=request.tool_call["id"],
         )
+
+
+def tracing_enabled() -> bool:
+    return bool(
+        os.environ.get("LANGFUSE_PUBLIC_KEY") and os.environ.get("LANGFUSE_SECRET_KEY")
+    )
+
+
+def make_config() -> dict:
+    config = {"recursion_limit": 11}
+    if tracing_enabled():
+        config["callbacks"] = [CallbackHandler()]
+    return config
 
 
 def build_agent(model=None):
@@ -51,7 +66,7 @@ def run(question: str, agent=None) -> dict:
     agent = agent or build_agent()
     return agent.invoke(
         {"messages": [{"role": "user", "content": question}]},
-        config={"recursion_limit": 11},
+        config=make_config(),
     )
 
 
@@ -64,6 +79,8 @@ def main() -> None:
             f"[{message.type}] {message.text if message.text else ''} {calls if calls else ''}"
         )
     print("\nFINAL:", result["messages"][-1].text)
+    if tracing_enabled():
+        get_client().flush()
 
 
 if __name__ == "__main__":
