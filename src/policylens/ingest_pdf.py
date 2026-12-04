@@ -1,5 +1,6 @@
 """Extract text from policy PDFs, one record per page."""
 
+import json
 from pathlib import Path
 
 import pymupdf
@@ -20,10 +21,13 @@ def main() -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     for pdf in sorted(RAW_DIR.glob("*.pdf")):
         pages = extract_pages(pdf)
-        # TODO 2: write one JSON line per page to OUT_DIR / f"{pdf.stem}.jsonl"
-        #         each record: {"doc": pdf.name, "page": ..., "text": ...}
-        # TODO 3: print the document name, its page count, and how many pages have
-        #         NO text (a page with no text is probably a scanned image)
+        out_path = OUT_DIR / f"{pdf.stem}.jsonl"
+        with out_path.open("w", encoding="utf-8") as f:
+            for p in pages:
+                record = {"doc": pdf.name, "page": p["page"], "text": p["text"]}
+                f.write(json.dumps(record) + "\n")
+        empty = sum(1 for p in pages if not p["text"].strip())
+        print(f"{pdf.name}: {len(pages)} pages, {empty} empty")
 
 
 if __name__ == "__main__":
