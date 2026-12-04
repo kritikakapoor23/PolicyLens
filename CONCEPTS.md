@@ -30,3 +30,10 @@
 - **What breaks without it:** I can't tell why a request was slow or expensive. "40 seconds" means nothing until I can see it was three model calls of about 12, 12 and 17 seconds, and that the tools took no time.
 - **In LangChain / Langfuse:** `CallbackHandler`, `config={"callbacks": [handler]}`, `get_client().flush()`, and the secrets `LANGFUSE_PUBLIC_KEY`, `LANGFUSE_SECRET_KEY`, `LANGFUSE_BASE_URL`.
 - **First baseline:** 3 model calls, 2 tool calls, 727 tokens (600 in, 127 out), 40.8 s, $0.000498, from one run (see `RESULTS.md`).
+
+## Day 6: Real documents and a golden question set (`ingest_pdf.py`, `golden.py`)
+
+- **Concept:** Before building search, I need documents to search and questions to measure it with. I extract each PDF page by page (page numbers become citations) into one JSON line per page. A golden set is a list of hand-checked questions, each with the correct answer and the page it comes from, in three kinds: answerable, numeric, and unanswerable (the answer is "not found"). I validate each question with a Pydantic model. Documents and extracted text stay out of git; only `SOURCES.md` (names, links, dates) is committed.
+- **What breaks without it:** I can't tell whether a change to search helps or hurts; scanned PDFs return no text (I count empty pages to catch this); AI-written test questions with wrong answers make every score wrong.
+- **In LangChain:** document loaders (not used yet; I used PyMuPDF directly).
+- **Result:** 2 documents, 139 pages, 0 empty pages.
