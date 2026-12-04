@@ -22,6 +22,7 @@ Insurance policies are long PDFs full of conditions: waiting periods, exclusions
 - The same tool loop rebuilt with LangChain `create_agent`, with middleware that returns tool errors to the model instead of crashing (`src/policylens/agent_lc.py`)
 - Local cost and latency log: one JSON line per model call, plus a summary and unit tests (`src/policylens/cost_log.py`)
 - Optional Langfuse tracing for the LangChain agent, plus a local cost and latency log (`src/policylens/cost_log.py`)
+- Page-by-page PDF text extraction for two policy wordings (139 pages) and a validated schema for the golden question set (`src/policylens/ingest_pdf.py`, `golden.py`)
 
 ## Next
 
