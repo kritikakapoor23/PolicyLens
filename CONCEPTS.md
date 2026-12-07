@@ -37,3 +37,10 @@
 - **What breaks without it:** I can't tell whether a change to search helps or hurts; scanned PDFs return no text (I count empty pages to catch this); AI-written test questions with wrong answers make every score wrong.
 - **In LangChain:** document loaders (not used yet; I used PyMuPDF directly).
 - **Result:** 2 documents, 139 pages, 0 empty pages.
+
+## Week 2, Day 1: Embeddings and page-level search (`embed.py`)
+
+- **Concept:** An embedding is a list of numbers (768 here) that represents the meaning of a text, so texts with similar meaning get vectors pointing in similar directions. Cosine similarity measures that: 1.0 is the same direction, 0.0 unrelated, -1.0 opposite, and vector length doesn't matter. Search means embedding every page once, embedding the question, scoring the question against every page, and taking the top k. Pages use the task type RETRIEVAL_DOCUMENT and the question uses RETRIEVAL_QUERY. All pages go in one request. Text is cleaned once during extraction (unicode normalisation turns ligatures like "ﬁ" into "fi").
+- **What breaks without it:** mixing vectors from different models or task types gives meaningless scores; one request per page hits rate limits; ligatures in extracted text would break keyword search later; a whole page mixes several topics, so the matching clause can be buried (chunking is the next step).
+- **In LangChain:** embeddings classes and vector stores (not used yet; I wrote cosine and top-k by hand).
+- **Result:** on one test question about pre-existing diseases, the correct page (13) ranked first, score 0.765. Cleaning ligatures changed scores by less than 0.01.
