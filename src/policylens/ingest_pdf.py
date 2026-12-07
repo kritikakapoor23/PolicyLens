@@ -1,6 +1,7 @@
 """Extract text from policy PDFs, one record per page."""
 
 import json
+import unicodedata
 from pathlib import Path
 
 import pymupdf
@@ -13,7 +14,12 @@ def extract_pages(pdf_path: Path) -> list[dict]:
     pages = []
     with pymupdf.open(pdf_path) as doc:
         for page in doc:
-            pages.append({"page": page.number + 1, "text": page.get_text()})
+            pages.append(
+                {
+                    "page": page.number + 1,
+                    "text": unicodedata.normalize("NFKC", page.get_text()),
+                }
+            )
     return pages
 
 
