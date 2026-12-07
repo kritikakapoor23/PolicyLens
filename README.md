@@ -23,11 +23,11 @@ Insurance policies are long PDFs full of conditions: waiting periods, exclusions
 - Local cost and latency log: one JSON line per model call, plus a summary and unit tests (`src/policylens/cost_log.py`)
 - Optional Langfuse tracing for the LangChain agent, plus a local cost and latency log (`src/policylens/cost_log.py`)
 - Page-by-page PDF text extraction for two policy wordings (139 pages) and a validated schema for the golden question set (`src/policylens/ingest_pdf.py`, `golden.py`)
+- Embeddings, cosine similarity and page-level semantic search over a policy document, with unicode cleaning during PDF extraction (`src/policylens/embed.py`)
 
 ## Next
 
-Choose real public policy documents and write the first set of test questions, each with the page where the answer is found.
-
+Split pages into smaller chunks and measure whether the right chunk ranks higher than the right page.
 
 ## Planned
 
