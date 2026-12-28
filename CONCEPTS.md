@@ -44,3 +44,8 @@
 - **What breaks without it:** mixing vectors from different models or task types gives meaningless scores; one request per page hits rate limits; ligatures in extracted text would break keyword search later; a whole page mixes several topics, so the matching clause can be buried (chunking is the next step).
 - **In LangChain:** embeddings classes and vector stores (not used yet; I wrote cosine and top-k by hand).
 - **Result:** on one test question about pre-existing diseases, the correct page (13) ranked first, score 0.765. Cleaning ligatures changed scores by less than 0.01.
+
+## Week 2, Day 2: Chunking (`chunk.py`)
+- **Concept:** pages are split into pieces of at most 1000 characters, on word boundaries. Each piece repeats the last 200 characters or so of the one before, so a clause cut at a boundary is still whole somewhere. Each chunk keeps its document and page for citations.
+- **What breaks without it:** big chunks bury the relevant clause among other topics; tiny chunks lose context; no overlap splits sentences apart.
+- **Study later:** why 1000 and 200? They are starting values, not yet measured.
