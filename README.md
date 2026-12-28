@@ -24,10 +24,11 @@ Insurance policies are long PDFs full of conditions: waiting periods, exclusions
 - Optional Langfuse tracing for the LangChain agent, plus a local cost and latency log (`src/policylens/cost_log.py`)
 - Page-by-page PDF text extraction for two policy wordings (139 pages) and a validated schema for the golden question set (`src/policylens/ingest_pdf.py`, `golden.py`)
 - Embeddings, cosine similarity and page-level semantic search over a policy document, with unicode cleaning during PDF extraction (`src/policylens/embed.py`)
+- Overlapping text chunks that keep their page number, with unit tests (`src/policylens/chunk.py`)
 
 ## Next
 
-Split pages into smaller chunks and measure whether the right chunk ranks higher than the right page.
+Search over chunks instead of whole pages, and compare which ranks the right passage higher.
 
 ## Planned
 
