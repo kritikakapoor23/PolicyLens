@@ -25,10 +25,11 @@ Insurance policies are long PDFs full of conditions: waiting periods, exclusions
 - Page-by-page PDF text extraction for two policy wordings (139 pages) and a validated schema for the golden question set (`src/policylens/ingest_pdf.py`, `golden.py`)
 - Embeddings, cosine similarity and page-level semantic search over a policy document, with unicode cleaning during PDF extraction (`src/policylens/embed.py`)
 - Overlapping text chunks that keep their page number, with unit tests (`src/policylens/chunk.py`)
+- Semantic search over chunks, with saved vectors, batching and rate-limit retry (`src/policylens/search.py`)
 
 ## Next
 
-Search over chunks instead of whole pages, and compare which ranks the right passage higher.
+Write a hand-checked set of 30 questions and measure how often search finds the right page.
 
 ## Planned
 
