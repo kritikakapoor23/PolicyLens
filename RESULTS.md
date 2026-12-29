@@ -11,3 +11,5 @@ Measured numbers only. One row per measurement; "Runs" says how many samples it 
 | Date | Method | Questions | Result | Notes |
 |---|---|---|---|---|
 | (today's date) | Page-level embeddings (gemini-embedding-001, 768 dims) | 1 | correct page ranked 1st (score 0.765) | very small sample; golden set still to be written |
+
+| 2026-12-29 | Chunk-level embeddings (1000 chars, 200 overlap) | 1 | correct page ranked 1st (score 0.793) | top 3 chunks all from the answer page |
