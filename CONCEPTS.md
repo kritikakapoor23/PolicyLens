@@ -48,4 +48,7 @@
 ## Week 2, Day 2: Chunking (`chunk.py`)
 - **Concept:** pages are split into pieces of at most 1000 characters, on word boundaries. Each piece repeats the last 200 characters or so of the one before, so a clause cut at a boundary is still whole somewhere. Each chunk keeps its document and page for citations.
 - **What breaks without it:** big chunks bury the relevant clause among other topics; tiny chunks lose context; no overlap splits sentences apart.
-- **Study later:** why 1000 and 200? They are starting values, not yet measured.
+
+## Week 2, Day 3: Chunk search (`search.py`)
+- **Concept:** search small chunks, not whole pages. Document vectors are saved with a fingerprint of the model and text, so they are rebuilt only when something changes. Texts are sent in batches and rate limits are waited out.
+- **What breaks without it:** every run re-embeds everything, or old vectors are silently used for new text.
