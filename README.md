@@ -26,10 +26,11 @@ Insurance policies are long PDFs full of conditions: waiting periods, exclusions
 - Embeddings, cosine similarity and page-level semantic search over a policy document, with unicode cleaning during PDF extraction (`src/policylens/embed.py`)
 - Overlapping text chunks that keep their page number, with unit tests (`src/policylens/chunk.py`)
 - Semantic search over chunks, with saved vectors, batching and rate-limit retry (`src/policylens/search.py`)
+- Retrieval evaluation comparing page and chunk search with hit@k and MRR (`evals/retrieval_eval.py`)
 
 ## Next
 
-Write a hand-checked set of 30 questions and measure how often search finds the right page.
+Grow the golden set to 30 questions and record retrieval results for both methods.
 
 ## Planned
 
