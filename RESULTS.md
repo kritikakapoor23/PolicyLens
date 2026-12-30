@@ -13,3 +13,5 @@ Measured numbers only. One row per measurement; "Runs" says how many samples it 
 | (today's date) | Page-level embeddings (gemini-embedding-001, 768 dims) | 1 | correct page ranked 1st (score 0.765) | very small sample; golden set still to be written |
 
 | 2026-12-29 | Chunk-level embeddings (1000 chars, 200 overlap) | 1 | correct page ranked 1st (score 0.793) | top 3 chunks all from the answer page |
+| 2026-12-30 | Page-level embeddings | 26 | hit@1 0.77, hit@3 0.96, MRR 0.87 | Health Companion, AI-drafted questions |
+| 2026-12-30 | Chunk-level embeddings | 26 | hit@1 0.88, hit@3 1.00, MRR 0.94 | same questions |
