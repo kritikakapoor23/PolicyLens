@@ -27,10 +27,11 @@ Insurance policies are long PDFs full of conditions: waiting periods, exclusions
 - Overlapping text chunks that keep their page number, with unit tests (`src/policylens/chunk.py`)
 - Semantic search over chunks, with saved vectors, batching and rate-limit retry (`src/policylens/search.py`)
 - Retrieval evaluation comparing page and chunk search with hit@k and MRR (`evals/retrieval_eval.py`)
+- 30-question golden set; chunking raised hit@1 from 0.77 to 0.88 on 26 answerable questions (one policy document)
 
 ## Next
 
-Grow the golden set to 30 questions and record retrieval results for both methods.
+Answer questions from the retrieved chunks, with page citations and "not found".
 
 ## Planned
 
