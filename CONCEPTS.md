@@ -52,3 +52,7 @@
 ## Week 2, Day 3: Chunk search (`search.py`)
 - **Concept:** search small chunks, not whole pages. Document vectors are saved with a fingerprint of the model and text, so they are rebuilt only when something changes. Texts are sent in batches and rate limits are waited out.
 - **What breaks without it:** every run re-embeds everything, or old vectors are silently used for new text.
+
+## Week 2, Day 4: Retrieval evaluation (`metrics.py`, `retrieval_eval.py`)
+- **Concept:** hit@k is the share of questions whose right page is in the top k. MRR also rewards ranking it higher. Both methods are scored on the same questions, by page.
+- **What breaks without it:** "it looks better" replaces evidence.
