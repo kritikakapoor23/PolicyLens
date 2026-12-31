@@ -56,3 +56,7 @@
 ## Week 2, Day 4: Retrieval evaluation (`metrics.py`, `retrieval_eval.py`)
 - **Concept:** hit@k is the share of questions whose right page is in the top k. MRR also rewards ranking it higher. Both methods are scored on the same questions, by page.
 - **What breaks without it:** "it looks better" replaces evidence.
+
+## Week 3: Cited answers (`answer.py`)
+- **Concept:** the model sees only the top 5 chunks and returns JSON with found, answer and pages. Code removes pages it was never shown, and an answer with no real page becomes "not found".
+- **What breaks without it:** confident answers from the model's general knowledge, and invented citations.
