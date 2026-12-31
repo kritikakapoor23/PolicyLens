@@ -4,9 +4,9 @@ from pathlib import Path
 from policylens.answer import answer_question, load_index
 from policylens.golden import load_golden
 from policylens.judge import judge
-from policylens.search import embed_with_retry
+from policylens.search import DOC, embed_with_retry
 
-RESULTS = Path("evals/results/judged.jsonl")
+RESULTS = Path(f"evals/results/judged_{DOC}.jsonl")
 
 def read_rows() -> list[dict]:
     if not RESULTS.exists():

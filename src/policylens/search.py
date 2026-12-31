@@ -1,3 +1,4 @@
+import os
 import hashlib
 import json
 import sys
@@ -6,7 +7,9 @@ from pathlib import Path
 from google.genai import errors
 from policylens.embed import DIMENSIONS, EMBED_MODEL, embed_texts, top_k
 
-CHUNKS_PATH = Path("data/chunks/health-companion-policy-wording.jsonl")
+# search.py
+DOC = os.environ.get("POLICYLENS_DOC", "health-companion-policy-wording")
+CHUNKS_PATH = Path(f"data/chunks/{DOC}.jsonl")
 BATCH_SIZE = 50
 MAX_ATTEMPTS = 5
 WAIT_SECONDS = 60

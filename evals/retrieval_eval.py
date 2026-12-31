@@ -5,9 +5,10 @@ from pathlib import Path
 from policylens.embed import top_k
 from policylens.golden import load_golden
 from policylens.metrics import hit_at_k, mrr, rank_of, ranked_pages
-from policylens.search import embed_with_retry, load_vectors
+from policylens.search import DOC, embed_with_retry, load_vectors
 
-NAME = "health-companion-policy-wording"
+NAME = DOC
+
 METHODS = {
     "page": Path(f"data/processed/{NAME}.jsonl"),
     "chunk": Path(f"data/chunks/{NAME}.jsonl"),

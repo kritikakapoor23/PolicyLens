@@ -1,10 +1,10 @@
+import os
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field
 
-GOLDEN_PATH = Path("evals/golden.jsonl")
-
+GOLDEN_PATH = Path(os.environ.get("POLICYLENS_GOLDEN", "evals/golden.jsonl"))
 
 class GoldenQuestion(BaseModel):
     id: str
@@ -13,7 +13,6 @@ class GoldenQuestion(BaseModel):
     source_doc: str | None = None
     source_page: int | None = Field(default=None, ge=1)
     kind: Literal["answerable", "numeric", "unanswerable"]
-
 
 def load_golden(path: Path = GOLDEN_PATH) -> list[GoldenQuestion]:
     questions = []
