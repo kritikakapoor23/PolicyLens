@@ -20,5 +20,5 @@ def load_golden(path: Path = GOLDEN_PATH) -> list[GoldenQuestion]:
     with path.open(encoding="utf-8") as f:
         for line in f:
             if line.strip():
-                questions.append(GoldenQuestion.____(line))
+                questions.append(GoldenQuestion.model_validate_json(line))
     return questions
