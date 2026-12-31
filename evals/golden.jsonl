@@ -26,5 +26,5 @@
 {"id": "q026", "question": "If my premium is Rs 10,000, what is the largest risk loading that can be added?", "expected_answer": "Rs 35,000 (350% of the premium).", "source_doc": "health-companion-policy-wording.pdf", "source_page": 20, "kind": "numeric"}
 {"id": "q027", "question": "What is the yearly premium for a 30-year-old?", "expected_answer": "NOT_FOUND", "source_doc": null, "source_page": null, "kind": "unanswerable"}
 {"id": "q028", "question": "What sum insured amounts can I choose from?", "expected_answer": "NOT_FOUND", "source_doc": null, "source_page": null, "kind": "unanswerable"}
-{"id": "q029", "question": "What is the maximum amount paid for an emergency ambulance?", "expected_answer": "NOT_FOUND", "source_doc": null, "source_page": null, "kind": "unanswerable"}
+{"id": "q029", "question": "What is the maximum amount paid for an emergency ambulance?", "expected_answer": "The amount is specified in the Product Benefits Table; this wording gives no figure.", "source_doc": "health-companion-policy-wording.pdf", "source_page": 10, "kind": "answerable"}
 {"id": "q030", "question": "What is the daily room rent limit in rupees?", "expected_answer": "NOT_FOUND", "source_doc": null, "source_page": null, "kind": "unanswerable"}
