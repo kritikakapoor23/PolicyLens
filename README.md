@@ -28,10 +28,11 @@ Insurance policies are long PDFs full of conditions: waiting periods, exclusions
 - Semantic search over chunks, with saved vectors, batching and rate-limit retry (`src/policylens/search.py`)
 - Retrieval evaluation comparing page and chunk search with hit@k and MRR (`evals/retrieval_eval.py`)
 - 30-question golden set; chunking raised hit@1 from 0.77 to 0.88 on 26 answerable questions (one policy document)
+- Cited answers from retrieved chunks, with page numbers and "not found" when the policy doesn't say (`src/policylens/answer.py`)
 
 ## Next
 
-Answer questions from the retrieved chunks, with page citations and "not found".
+Measure citation and refusal accuracy, then test retrieval on the longer 109-page policy.
 
 ## Planned
 
