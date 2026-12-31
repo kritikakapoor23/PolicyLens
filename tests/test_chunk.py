@@ -28,3 +28,18 @@ def test_overlap_must_be_smaller_than_size():
 def test_chunks_keep_their_page_number():
     records = chunk_pages([{"doc": "d.pdf", "page": 7, "text": "a clause"}])
     assert records == [{"id": "d.pdf-p7-c1", "doc": "d.pdf", "page": 7, "text": "a clause"}]
+
+def test_section_heading_carries_to_later_pages():
+    pages = [
+        {"doc": "d.pdf", "page": 13, "text": "Standard Exclusions follow"},
+        {"doc": "d.pdf", "page": 15, "text": "Maternity expenses"},
+    ]
+    assert chunk_pages(pages)[1]["text"] == "[Section: Exclusions (NOT covered)] Maternity expenses"
+
+
+def test_section_does_not_carry_to_another_document():
+    pages = [
+        {"doc": "a.pdf", "page": 1, "text": "Standard Exclusions"},
+        {"doc": "b.pdf", "page": 1, "text": "Maternity"},
+    ]
+    assert chunk_pages(pages)[1]["text"] == "Maternity"
