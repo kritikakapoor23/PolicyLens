@@ -60,3 +60,7 @@
 ## Week 3: Cited answers (`answer.py`)
 - **Concept:** the model sees only the top 5 chunks and returns JSON with found, answer and pages. Code removes pages it was never shown, and an answer with no real page becomes "not found".
 - **What breaks without it:** confident answers from the model's general knowledge, and invented citations.
+
+## Week 4: Grading answers (`judge.py`)
+- **Concept:** a model compares each answer with the expected one. I grade a sample blind and count how often we agree, which says how far the judge can be trusted.
+- **What breaks without it:** a right citation with a wrong number goes unnoticed, and judge scores are taken on faith.
