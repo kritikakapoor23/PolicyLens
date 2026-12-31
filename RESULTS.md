@@ -21,3 +21,10 @@ Measured numbers only. One row per measurement; "Runs" says how many samples it 
 | Date | Questions | Expected page cited | Unanswerable refused | Notes |
 |---|---|---|---|---|
 | 2026-12-31 | 30 | 26/26 as first labelled, 27/27 after relabel | 3/4, then 3/3 | q029 relabelled: the policy points to a benefits table. Answer wording not yet checked |
+| Version | Judge-graded correct | Note |
+|---|---|---|
+| Plain chunks | 26/27 | said maternity is covered |
+| Section labels | 26/27 | maternity fixed; one amount question gave no figure |
+| Calculation instruction | 27/27 | tuned after seeing these questions |
+
+Limits: one 30-page document, AI-drafted questions, judge uses the same model and is not yet checked against human grading.
