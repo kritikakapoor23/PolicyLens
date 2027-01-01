@@ -28,3 +28,5 @@ Measured numbers only. One row per measurement; "Runs" says how many samples it 
 | Calculation instruction | 27/27 | tuned after seeing these questions |
 
 Limits: one 30-page document, AI-drafted questions, judge uses the same model and is not yet checked against human grading.
+| 2027-01-01 | Page-level, 109-page held-out policy | 22 | hit@1 0.55, hit@3 0.86, MRR 0.71 | nothing tuned on this document |
+| 2027-01-01 | Chunk-level, 109-page held-out policy | 22 | hit@1 0.68, hit@3 0.91, MRR 0.79 | section labels not adapted to it |
