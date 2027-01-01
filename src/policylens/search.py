@@ -10,7 +10,7 @@ from policylens.embed import DIMENSIONS, EMBED_MODEL, embed_texts, top_k
 # search.py
 DOC = os.environ.get("POLICYLENS_DOC", "health-companion-policy-wording")
 CHUNKS_PATH = Path(f"data/chunks/{DOC}.jsonl")
-BATCH_SIZE = 50
+BATCH_SIZE = 20
 MAX_ATTEMPTS = 5
 WAIT_SECONDS = 60
 

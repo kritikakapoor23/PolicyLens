@@ -11,9 +11,9 @@ def fake_embed_recording(calls):
 
 def test_texts_are_embedded_in_batches(tmp_path):
     calls = []
-    vectors = load_vectors(["a"] * 120, tmp_path / "v.json", embed=fake_embed_recording(calls))
-    assert calls == [50, 50, 20]
-    assert len(vectors) == 120
+    vectors = load_vectors(["a"] * 45, tmp_path / "v.json", embed=fake_embed_recording(calls))
+    assert calls == [20, 20, 5]
+    assert len(vectors) == 45
 
 def test_saved_vectors_are_reused(tmp_path):
     calls = []
