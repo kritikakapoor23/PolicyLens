@@ -64,3 +64,7 @@
 ## Week 4: Grading answers (`judge.py`)
 - **Concept:** a model compares each answer with the expected one. I grade a sample blind and count how often we agree, which says how far the judge can be trusted.
 - **What breaks without it:** a right citation with a wrong number goes unnoticed, and judge scores are taken on faith.
+
+## API (`api.py`)
+- **Concept:** the index loads once at startup. Requests are validated, optionally need a key, and model failures return a 503 without internal details.
+- **What breaks without it:** anyone can spend your quota, and errors leak internals or hang for minutes.
