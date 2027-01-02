@@ -56,4 +56,5 @@ uv run python evals/temperature_experiment.py
 uv run python -m policylens.agent_lc
 uv run python -m policylens.cost_log
 uv run pytest
+uv run uvicorn policylens.api:app --port 8000
 ```
