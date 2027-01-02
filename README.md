@@ -30,9 +30,11 @@ Insurance policies are long PDFs full of conditions: waiting periods, exclusions
 - 30-question golden set; chunking raised hit@1 from 0.77 to 0.88 on 26 answerable questions (one policy document)
 - Cited answers from retrieved chunks, with page numbers and "not found" when the policy doesn't say (`src/policylens/answer.py`)
 - Answer grading found an exclusion reported as cover; labelling chunks with their section fixed it (27/27 judge-graded on a tuned 30-page test set)
+- HTTP API (`POST /ask`) with input validation, an optional API key and safe error messages (`src/policylens/api.py`)
+
 ## Next
 
-Fix wrong answers found by grading, then test retrieval on the longer 109-page policy.
+Deploy the API.
 
 ## Planned
 
