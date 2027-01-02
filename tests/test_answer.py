@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from policylens.answer import NOT_FOUND, answer_question
+from policylens.answer import NOT_FOUND, answer_question, with_previous
 from policylens.llm import LLMError
 
 CHUNKS = [{"page": 13, "text": "36 months"}, {"page": 4, "text": "definition"}]
@@ -41,3 +41,8 @@ def test_prompt_contains_passages_and_question():
 
     answer_question("How long?", [1.0, 0.0], CHUNKS, VECTORS, generate=generate)
     assert "[page 13]" in seen[0] and "How long?" in seen[0]
+
+def test_the_chunk_before_a_hit_on_the_same_page_is_included():
+    chunks = [{"page": 44, "text": "a"}, {"page": 45, "text": "rule"}, {"page": 45, "text": "list"}]
+    assert with_previous([2, 0], chunks) == [1, 2, 0]
+    assert with_previous([2, 1], chunks) == [1, 2]
