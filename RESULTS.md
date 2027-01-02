@@ -30,3 +30,4 @@ Measured numbers only. One row per measurement; "Runs" says how many samples it 
 Limits: one 30-page document, AI-drafted questions, judge uses the same model and is not yet checked against human grading.
 | 2027-01-01 | Page-level, 109-page held-out policy | 22 | hit@1 0.55, hit@3 0.86, MRR 0.71 | nothing tuned on this document |
 | 2027-01-01 | Chunk-level, 109-page held-out policy | 22 | hit@1 0.68, hit@3 0.91, MRR 0.79 | section labels not adapted to it |
+| Held-out, 109 pages, after 3 fixes | 20/22 expected page cited, 3/3 refused | tuned on these misses; p001 answers the wrong question, p011 states Rs 10,00,000 instead of Rs 1,00,000 |
